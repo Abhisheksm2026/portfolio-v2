@@ -1,0 +1,94 @@
+/* ============ React Bits primitives — shared styles ============ */
+
+/* SplitText */
+.rb-split {
+  display: inline-block;
+}
+.rb-split__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.rb-split__unit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* TiltedCard */
+.rb-tilt {
+  position: relative;
+  will-change: transform;
+}
+.rb-tilt__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+
+/* SpotlightCard */
+.rb-spotlight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.rb-spotlight__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+.rb-spotlight__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+/* ShinyText */
+.rb-shiny {
+  background: linear-gradient(
+    110deg,
+    var(--ink-3) 0%,
+    var(--ink-3) 40%,
+    #fff 50%,
+    var(--ink-3) 60%,
+    var(--ink-3) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rb-shine var(--rb-shiny-speed, 4s) linear infinite;
+}
+@keyframes rb-shine {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+/* GradientText */
+.rb-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--blue-900),
+    var(--blue-600),
+    var(--lilac),
+    var(--blue-400),
+    var(--blue-900)
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: rb-flow var(--rb-grad-speed, 8s) linear infinite;
+}
+@keyframes rb-flow {
+  to {
+    background-position: 300% 0;
+  }
+}

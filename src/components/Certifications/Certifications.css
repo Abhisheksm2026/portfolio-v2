@@ -1,0 +1,43 @@
+.cert-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.cert-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow-1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.cert-item:hover {
+  border-color: var(--blue-400);
+  box-shadow: var(--shadow-2);
+  background: var(--grad-soft);
+}
+.cert-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--grad-blue);
+  flex-shrink: 0;
+}
+.cert-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .cert-grid { gap: 0.7rem; }
+  .cert-item { padding: 0.7rem 1rem; }
+  .cert-text { font-size: 0.85rem; }
+}

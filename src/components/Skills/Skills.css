@@ -1,0 +1,58 @@
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+.tech-card {
+  height: 100%;
+  padding: 2rem 1.4rem;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--hair);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.tech-card:hover {
+  border-color: var(--blue-400);
+  box-shadow: var(--shadow-2);
+}
+
+.tech-icon-wrap {
+  width: 74px;
+  height: 74px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.7rem;
+  background: var(--grad-soft);
+  border: 1px solid var(--hair);
+}
+.tech-icon-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+.tech-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.tech-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+}
+
+@media (max-width: 480px) {
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  .tech-card { padding: 1.5rem 1rem; }
+}

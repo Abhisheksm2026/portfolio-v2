@@ -1,0 +1,198 @@
+/* ============================================================
+   GLOBAL TOKENS + BASE  —  Abhishek Malangaonkar Portfolio
+   Pure-white canvas · Blue aurora · Lilac accent
+   ============================================================ */
+
+:root {
+  /* Brief palette */
+  --blue-900: #1B4EF5;   /* primary / deepest */
+  --blue-600: #3874FF;   /* bright */
+  --blue-400: #5996FF;   /* light */
+  --lilac:    #F4CEFF;   /* accent */
+
+  /* Neutrals kept in-family */
+  --white: #ffffff;
+  --paper: #ffffff;
+  --ink:   #0a1230;      /* near-navy text */
+  --ink-2: #3a456b;      /* secondary text */
+  --ink-3: #6c769a;      /* muted */
+  --hair:  rgba(27, 78, 245, 0.12);   /* hairline borders */
+  --hair-2: rgba(10, 18, 48, 0.08);
+
+  /* Gradients */
+  --grad-blue: linear-gradient(120deg, var(--blue-900), var(--blue-400));
+  --grad-brand: linear-gradient(120deg, var(--blue-900) 0%, var(--blue-600) 45%, var(--lilac) 110%);
+  --grad-soft: linear-gradient(135deg, rgba(89,150,255,0.10), rgba(244,206,255,0.10));
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --maxw: 1200px;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+  --section-space: clamp(4.5rem, 9vw, 9rem);
+  --radius: 22px;
+  --radius-sm: 14px;
+
+  /* Shadows (soft, blue-tinted) */
+  --shadow-1: 0 1px 2px rgba(10, 18, 48, 0.04), 0 10px 30px rgba(27, 78, 245, 0.06);
+  --shadow-2: 0 20px 50px -20px rgba(27, 78, 245, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Lenis smooth-scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.main-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section shell shared by most components */
+.section {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--section-space) var(--gutter);
+}
+
+/* Eyebrow label (mono) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--blue-600);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--blue-400);
+  display: inline-block;
+}
+
+/* Section titles */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0.9rem 0 0;
+}
+
+.section-head {
+  margin-bottom: clamp(2rem, 5vw, 3.4rem);
+  max-width: 760px;
+}
+.section-head .lead {
+  margin-top: 1rem;
+  color: var(--ink-2);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+}
+
+/* Utility: gradient text */
+.grad-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--blue-600), var(--blue-400));
+  border-radius: 20px;
+  border: 2px solid #fff;
+}
+
+::selection {
+  background: var(--lilac);
+  color: var(--ink);
+}
+
+/* Focus visibility (a11y floor) */
+:focus-visible {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --radius: 18px;
+  }
+}
